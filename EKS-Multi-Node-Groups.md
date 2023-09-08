@@ -26,7 +26,7 @@ managedNodeGroups:
   }
   
 - name: 'prod'
-  instanceType: c5.large
+  instanceType: c5.xlarge
   desiredCapacity: 1
   minSize: 1 
   maxSize: 5
