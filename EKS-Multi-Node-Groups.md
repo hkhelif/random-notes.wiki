@@ -97,5 +97,4 @@ References:
 
 
 ![diagram](https://github.com/hkhelif/random-notes/assets/121366490/070ef73f-c8e8-452b-86b3-e2a2cf4c00b7)
--ng-name-here>`
 
