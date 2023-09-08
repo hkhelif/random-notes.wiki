@@ -51,6 +51,8 @@ Now if we look at our cluster we can see that the CA was scheduled on a node wit
 NAME                                       STATUS   ROLES    AGE   VERSION
 ip-10-0-1-252.us-west-1.compute.internal   Ready    <none>   99m   v1.25.12-eks-8ccc7ba
 ```
+
+
 ```
 ❯ kubectl get pods -A -o wide | grep ip-10-0-1-252.us-west-1.compute.internal
 kube-system   aws-node-ld6rw                        1/1     Running   0          101m   10.0.1.252   ip-10-0-1-252.us-west-1.compute.internal   <none>           <none>
