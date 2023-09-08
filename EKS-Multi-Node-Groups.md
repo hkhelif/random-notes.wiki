@@ -46,15 +46,17 @@ Now we can simply deploy CA to our management nodegroup by adding `nodeSelector`
 
 Now if we look at our cluster we can see that the CA was scheduled on a node with the `management` label
 
+```
 ❯ kubectl get node -l nodeType=management
 NAME                                       STATUS   ROLES    AGE   VERSION
 ip-10-0-1-252.us-west-1.compute.internal   Ready    <none>   99m   v1.25.12-eks-8ccc7ba
-
+```
+```
 ❯ kubectl get pods -A -o wide | grep ip-10-0-1-252.us-west-1.compute.internal
 kube-system   aws-node-ld6rw                        1/1     Running   0          101m   10.0.1.252   ip-10-0-1-252.us-west-1.compute.internal   <none>           <none>
 kube-system   cluster-autoscaler-65b4f87bc7-mqmx9   1/1     Running   0          73m    10.0.0.104   ip-10-0-1-252.us-west-1.compute.internal   <none>           <none>
 kube-system   kube-proxy-8xgv8                      1/1     Running   0          101m   10.0.1.252   ip-10-0-1-252.us-west-1.compute.internal   <none>           <none>
-
+```
 We now can deploy our application and we need to make sure we have the right `nodeSelector` to make sure its scheduled on the right node type 
 
 ```
@@ -71,7 +73,7 @@ I0908 07:10:47.662184       1 scale_up.go:95] 4 other pods similar to nginx-depl
 I0908 07:10:47.662237       1 scale_up.go:262] No pod can fit to eks-management-d4c539c0-d616-9435-a661-33f8970cf7f6
 ```
 
-As shown above, CA is aware that our app cannot be ran on the management nodegroup hence why we are not seeing any scaling happening on the `management` ASG it will then look for the other ASGs it has discovered and will start scaling out as show bellow:
+As shown above, CA is aware that our app cannot be ran on the management nodegroup hence why we are not seeing any scaling happening on the `management` ASG it will then look for the other ASGs it has discovered and will start scaling out as shown bellow:
 
 ```
 I0908 07:10:47.662554       1 waste.go:55] Expanding Node Group eks-prod-f6c539c0-de12-8494-3771-47b034529feb would waste 100.00% CPU, 100.00% Memory, 100.00% Blended
